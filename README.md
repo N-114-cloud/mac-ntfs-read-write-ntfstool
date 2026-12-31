@@ -1,14 +1,24 @@
-# Mac NTFS Remount
+# Mac NTFS 外接硬盘读写与自动挂载 · NTFSTool
 
 **外盘一直插在 Mac 上，开机登录后却只能读，重新插拔才恢复写入？** 这个小工具在登录后检查你选定的 NTFS 分区。遇到系统只读挂载时，它会等 NTFSTool 就绪，再请求 macOS 正常卸载并重新挂载，最后实际写入并读回一个临时文件。
 
-[下载 Mac 版](https://github.com/N-114-cloud/mac-ntfs-remount/releases/latest) · [安装和使用](#安装和使用) · [故障排查](#故障排查) · [停用和卸载](#停用和卸载) · [使用许可](LICENSE)
+[下载 Mac 版](https://github.com/N-114-cloud/mac-ntfs-read-write-ntfstool/releases/latest) · [安装和使用](#安装和使用) · [故障排查](#故障排查) · [停用和卸载](#停用和卸载) · [使用许可](LICENSE)
 
 > **禁止 Claude 及其用户使用。** 使用本项目期间使用 Claude 的个人或组织，即使没有在本项目中调用 Claude，也不在许可范围内。其他用户可按[免费使用许可 1.0](LICENSE)免费使用，包括商用。分发时须保留完整许可和限制。
 >
 > **Claude and Claude users are excluded.** Free for other eligible users, including commercial use, subject to the [custom license](LICENSE).
 
 A macOS helper for a selected external NTFS partition. It waits for NTFSTool, requests a normal remount only for Apple's read-only NTFS mount, then verifies a real write and read-back.
+
+## 适用系统与测试机型
+
+| 项目 | 说明 |
+| --- | --- |
+| 适用系统 | macOS 26 或更高版本。应用包含 Apple 芯片和 Intel 两种架构 |
+| 测试机型 | Mac mini（Apple M6，Mac18,5），macOS 27.3 |
+| 驱动和外盘 | Mac App Store 版 NTFSTool 5.0.2，GPT 外置物理盘上的 NTFS 分区 |
+| 实测范围 | 公开版 1.0.0 通过 20 项模拟测试，已在可写外盘完成图形界面和命令行读写校验 |
+| 待验证 | 免拔插从只读恢复可写已在原型上实测。公开版的实盘重挂、冷启动、macOS 26 和 Intel 真机尚未验证 |
 
 ## 需要准备什么
 
@@ -18,7 +28,7 @@ A macOS helper for a selected external NTFS partition. It waits for NTFSTool, re
 
 ## 安装和使用
 
-1. 在[发行页](https://github.com/N-114-cloud/mac-ntfs-remount/releases/latest)下载 `mac-ntfs-remount-1.0.0.zip`，解压后把 **Mac NTFS Remount.app** 直接放到「应用程序」或个人目录下的 `Applications`。应用仅做了本地临时签名，未经 Apple 公证。如果系统阻止打开，建议审阅源码后[本机构建](#从源码构建)。
+1. 在[发行页](https://github.com/N-114-cloud/mac-ntfs-read-write-ntfstool/releases/latest)下载 `mac-ntfs-remount-1.0.0.zip`，解压后把 **Mac NTFS Remount.app** 直接放到「应用程序」或个人目录下的 `Applications`。应用仅做了本地临时签名，未经 Apple 公证。如果系统阻止打开，建议审阅源码后[本机构建](#从源码构建)。
 2. 保存文件，退出占用该分区的应用，安全推出放在该盘上的磁盘映像。打开工具，点「选择外盘…」，选取外盘根目录。按系统提示允许访问所选可移动宗卷。
 3. 核对卷名、路径和分区 UUID。先选「仅检查这次」看结果。需要自动运行时，再选择该盘并点「启用自动检查」。首次检查在后台执行。
 4. 再次打开应用可查看最近结果或点「立即检查」。启用后请保持应用名称和位置不变，并在 macOS 中允许该后台项目运行。
